@@ -32,7 +32,16 @@ public class Service {
     return ret;
   }
 
-  public Student findStudentByName(String name) {
+  public Student findStudentByName(String fullName) throws IOException {
+    if (fullName == null) {
+      return null;
+    }
+    String searched = fullName.trim();
+    for (Student current : getStudents()) {
+      if (current.GetFullName().equalsIgnoreCase(searched)) {
+        return current;
+      }
+    }
     return null;
   }
 }
